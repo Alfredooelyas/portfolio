@@ -48,6 +48,9 @@
   section{scroll-margin-top:110px;}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
 
+  /* Tanpa kotak abu-abu bawaan browser saat diketuk di HP */
+  a, button, .project-card, .cert-card, .skill-pill{ -webkit-tap-highlight-color:transparent; }
+
   h1,h2,h3{font-family:var(--font-display);margin:0;font-weight:700;}
 
   .eyebrow-title{
@@ -437,20 +440,18 @@
   }
   .btn-ghost.is-hover .btn-icon{transform:translate(4px,-4px) rotate(8deg);}
 
-  /* Hover tombol solid (hanya perangkat dengan mouse) */
-  @media (hover:hover){
-    .btn-solid:hover{
-      --ly:-4px;
-      animation:none;
-      box-shadow:0 14px 32px rgba(52,200,241,0.4);
-    }
-    .btn-solid:hover::before{
-      left:130%;
-      transition:left .7s ease;
-    }
-    .btn-solid:hover .btn-icon{transform:translateX(5px);}
-    .btn-ghost.is-hover{--ly:-4px;}
+  /* Hover tombol solid (aktif juga di layar sentuh) */
+  .btn-solid:hover{
+    --ly:-4px;
+    animation:none;
+    box-shadow:0 14px 32px rgba(52,200,241,0.4);
   }
+  .btn-solid:hover::before{
+    left:130%;
+    transition:left .7s ease;
+  }
+  .btn-solid:hover .btn-icon{transform:translateX(5px);}
+  .btn-ghost.is-hover{--ly:-4px;}
 
   @media (prefers-reduced-motion: reduce){
     .btn-solid{animation:none;}
@@ -1218,15 +1219,13 @@
     z-index:3;
   }
 
-  @media (hover:hover){
-    .timeline-panel:hover{
-      transform:translateY(-6px);
-      border-color:rgba(52,200,241,0.3);
-      box-shadow:0 26px 56px rgba(0,0,0,0.4), 0 0 40px rgba(52,200,241,0.12);
-    }
-    .timeline-panel:hover::before,
-    .timeline-panel:hover::after{opacity:1;}
+  .timeline-panel:hover{
+    transform:translateY(-6px);
+    border-color:rgba(52,200,241,0.3);
+    box-shadow:0 26px 56px rgba(0,0,0,0.4), 0 0 40px rgba(52,200,241,0.12);
   }
+  .timeline-panel:hover::before,
+  .timeline-panel:hover::after{opacity:1;}
 
   @media (prefers-reduced-motion: reduce){
     .timeline-panel:hover{transform:none;}
@@ -1852,7 +1851,6 @@
     to{opacity:1; translate:0 0; scale:1;}
   }
 
-  @media (hover:none){ .contact-item::before{display:none;} }
   @media (prefers-reduced-motion: reduce){
     .cx-pre{opacity:1;}
     .cx-in{animation:none;}
@@ -2126,7 +2124,6 @@
           <span>@alfredooely</span>
         </a>
 
-        <!-- GANTI dengan URL profil LinkedIn kamu -->
         <a class="contact-item" data-tip="Connect on LinkedIn" href="https://www.linkedin.com/in/louis-alfredo-elyas-9546a9377" target="_blank" rel="noopener">          
           <span class="contact-icon ic-li">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1"/><path d="M8 11v6M12 17v-3.5c0-1.4 1-2.5 2.5-2.5s2.5 1.1 2.5 2.5V17"/></svg>
@@ -2281,9 +2278,9 @@
     el.style.setProperty('--sx', horizontal ? 0 : 1);
     el.style.setProperty('--sy', horizontal ? 1 : 0);
   };
+  // Hover berarah navbar (mouse + sentuhan)
   links.forEach(link => {
     link.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse') return;
       link.classList.add('no-anim');
       setSide(link, getSide(link, e));
       void link.offsetWidth;
@@ -2291,18 +2288,16 @@
       link.classList.add('is-hover');
     });
     link.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'mouse') return;
       setSide(link, getSide(link, e));
-      link.classList.remove('is-hover');
+      setTimeout(() => link.classList.remove('is-hover'), e.pointerType === 'mouse' ? 0 : 450);
     });
   });
   
-    // ---------- Tilt foto hero mengikuti kursor ----------
+    // ---------- Tilt foto hero mengikuti kursor / jari ----------
   const heroPhoto = document.querySelector('.hero-photo-frame');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (heroPhoto && !reduceMotion) {
     heroPhoto.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
       const r = heroPhoto.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;   // -0.5 sampai 0.5
       const y = (e.clientY - r.top) / r.height - 0.5;
@@ -2360,7 +2355,6 @@
     // Efek magnetik
     if (motionOK) {
       btn.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
         const r = btn.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
@@ -2371,7 +2365,7 @@
 
     // Hover berarah (khusus Get in Touch) + reset magnetik
     btn.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse' || !btn.classList.contains('btn-ghost')) return;
+      if (!btn.classList.contains('btn-ghost')) return;
       btn.classList.add('no-anim');
       setFillSide(btn, btnSide(btn, e));
       void btn.offsetWidth;
@@ -2381,9 +2375,9 @@
     btn.addEventListener('pointerleave', (e) => {
       btn.style.setProperty('--mx', '0px');
       btn.style.setProperty('--my', '0px');
-      if (e.pointerType !== 'mouse' || !btn.classList.contains('btn-ghost')) return;
+      if (!btn.classList.contains('btn-ghost')) return;
       setFillSide(btn, btnSide(btn, e));
-      btn.classList.remove('is-hover');
+      setTimeout(() => btn.classList.remove('is-hover'), e.pointerType === 'mouse' ? 0 : 450);
     });
 
     // Ripple
@@ -2425,11 +2419,10 @@
     });
   }
 
-  // Spotlight mengikuti kursor pada kotak deskripsi
+  // Spotlight mengikuti kursor / jari pada kotak deskripsi
   const aboutCard = document.querySelector('.about-card');
   if (aboutCard) {
     aboutCard.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
       const r = aboutCard.getBoundingClientRect();
       aboutCard.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       aboutCard.style.setProperty('--my', (e.clientY - r.top) + 'px');
@@ -2483,7 +2476,6 @@
     pill.style.setProperty('--d', ((i % 3) * 0.08 + Math.floor(i / 3) * 0.1) + 's');
 
     pill.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
       const r = pill.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
@@ -2592,7 +2584,7 @@
   let pjDragging = false;
   pjCards.forEach(card => {
     card.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || pjDragging) return;
+      if (pjDragging) return;
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
@@ -2726,7 +2718,8 @@
     const p = projects[i];
     pmIndex = i;
     pmMedia.className = 'pm-media proj-grad-' + p.g;
-    pmMedia.innerHTML = SV(p.icon) + `<img src="images/projects/${p.img}" alt="" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">`;    document.getElementById('pmCat').textContent = p.cat;
+    pmMedia.innerHTML = SV(p.icon) + `<img src="images/projects/${p.img}" alt="" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()">`;
+    document.getElementById('pmCat').textContent = p.cat;
     const d = document.getElementById('pmDate');
     d.textContent = p.date || '';
     d.style.display = p.date ? '' : 'none';
@@ -2797,7 +2790,6 @@
   // logo = nama file di images/logos/ (opsional, kosongkan '' kalau tidak ada)
   // abbr = singkatan yang tampil jika logo belum ada
   const experiences = [
-    // ---- 2 pengalaman baru di paling atas (CONTOH: ganti dengan milikmu) ----
     { role:'PDD', org:'ASKFM (Ayas Umak From Malang)', date:'2026 – Present', abbr:'WD', logo:'logo-01.png',
       desc:'Designing various organizational materials, including official uniforms (PDH), brochures, posters, and other promotional materials, while producing photo and video documentation such as Instagram Reels, event recaps, aftermovies, and other multimedia content.' },
     { role:'Technology Research', org:'Badan Eksekutif Mahasiswa Telkom University Surabaya', date:'2026 – Present', abbr:'BEM', logo:'logo-02.png',
@@ -2837,7 +2829,6 @@
   const expPanel = document.querySelector('.timeline-panel');
   if (expPanel) {
     expPanel.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
       const r = expPanel.getBoundingClientRect();
       expPanel.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       expPanel.style.setProperty('--my', (e.clientY - r.top) + 'px');
@@ -2942,7 +2933,7 @@
   let ctDragging = false;
   ctCards.forEach(card => {
     card.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || ctDragging) return;
+      if (ctDragging) return;
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
@@ -3060,6 +3051,24 @@
     if (ctMoved) { e.stopPropagation(); e.preventDefault(); }
   }, true);
 
+  // Efek karet di ujung saat swipe (HP)
+  const touchRubber = (track, setPull, release) => {
+    let sx = 0, on = false;
+    track.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; on = true; }, { passive: true });
+    track.addEventListener('touchmove', (e) => {
+      if (!on) return;
+      const dx = e.touches[0].clientX - sx;
+      const max = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft <= 0 && dx > 0) setPull(-dx);
+      else if (track.scrollLeft >= max - 1 && dx < 0) setPull(-dx);
+      else release();
+    }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(ev =>
+      track.addEventListener(ev, () => { on = false; release(); }, { passive: true }));
+  };
+  touchRubber(pjTrack, setPjPull, releasePjPull);
+  touchRubber(ctTrack, setCtPull, releaseCtPull);
+
   // ---------- Certifications: modal detail ----------
   const cm = document.getElementById('certModal');
   const cmDialog = document.getElementById('cmDialog');
@@ -3080,7 +3089,7 @@
     const pts = c.points || [];
     document.getElementById('cmPointsWrap').style.display = pts.length ? '' : 'none';
     document.getElementById('cmPoints').innerHTML = pts.map(t => `<li>${t}</li>`).join('');
-    document.getElementById('cmTags').innerHTML = c.skills.map(s => `<span>${s}</span>`).join('');
+    document.getElementById('cmTags').innerHTML = (c.skills || []).map(s => `<span>${s}</span>`).join('');
     document.getElementById('cmLinks').innerHTML =
       (c.url ? `<a class="cm-link" href="${c.url}" target="_blank" rel="noopener">Verify Credential &rarr;</a>` : '') +
       `<a class="cm-link alt" href="images/certificates/${c.img}" target="_blank" rel="noopener">Open Full Image &rarr;</a>`;
@@ -3134,15 +3143,14 @@
     }
   });
 
-  // Efek pada popup: gambar miring + spotlight mengikuti kursor
+  // Efek pada popup: gambar miring + spotlight mengikuti kursor / jari
   cmDialog.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
     const r = cmDialog.getBoundingClientRect();
     cmDialog.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     cmDialog.style.setProperty('--my', (e.clientY - r.top) + 'px');
   });
   cmMedia.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse' || !ctMotion) return;
+    if (!ctMotion) return;
     const r = cmMedia.getBoundingClientRect();
     cmMedia.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 12) + 'deg');
     cmMedia.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 12) + 'deg');
@@ -3167,7 +3175,6 @@
     // Efek magnetik
     if (cxMotion) {
       item.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
         const r = item.getBoundingClientRect();
         item.style.setProperty('--mx', (((e.clientX - r.left) / r.width - 0.5) * 10) + 'px');
         item.style.setProperty('--my', (((e.clientY - r.top) / r.height - 0.5) * 8) + 'px');
@@ -3191,7 +3198,7 @@
   }
   
 </script>
-  <script data-goatcounter="https://alfredo.goatcounter.com/count"
+<script data-goatcounter="https://alfredo.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
