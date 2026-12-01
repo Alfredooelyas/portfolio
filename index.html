@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Louis Alfredo Elyas — Information System Student</title>
 <meta name="description" content="Portfolio of Louis Alfredo Elyas, Information System Student at Telkom University.">
-<link rel="icon" type="image/png" href="images/profile/profile.png">
-<link rel="apple-touch-icon" href="images/profile/profile.png">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -2171,6 +2170,7 @@
 </div>
 
 <script>
+  const isTouchEv = (e) => e.pointerType === 'touch' || e.pointerType === 'pen';
 
   // Mobile nav toggle (klik + hover)
   const navToggle = document.getElementById('navToggle');
@@ -2282,6 +2282,7 @@
   // Hover berarah navbar (mouse + sentuhan)
   links.forEach(link => {
     link.addEventListener('pointerenter', (e) => {
+      if (isTouchEv(e)) return;
       link.classList.add('no-anim');
       setSide(link, getSide(link, e));
       void link.offsetWidth;
@@ -2289,8 +2290,9 @@
       link.classList.add('is-hover');
     });
     link.addEventListener('pointerleave', (e) => {
+      if (isTouchEv(e)) return;
       setSide(link, getSide(link, e));
-      setTimeout(() => link.classList.remove('is-hover'), e.pointerType === 'mouse' ? 0 : 450);
+      link.classList.remove('is-hover');
     });
   });
   
@@ -2299,13 +2301,15 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (heroPhoto && !reduceMotion) {
     heroPhoto.addEventListener('pointermove', (e) => {
+      if (isTouchEv(e)) return;
       const r = heroPhoto.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;   // -0.5 sampai 0.5
       const y = (e.clientY - r.top) / r.height - 0.5;
       heroPhoto.style.setProperty('--ry', (x * 10) + 'deg');
       heroPhoto.style.setProperty('--rx', (-y * 10) + 'deg');
     });
-    heroPhoto.addEventListener('pointerleave', () => {
+    heroPhoto.addEventListener('pointerleave', (e) => {
+      if (isTouchEv(e)) return;
       heroPhoto.style.setProperty('--rx', '0deg');
       heroPhoto.style.setProperty('--ry', '0deg');
     });
@@ -2356,6 +2360,7 @@
     // Efek magnetik
     if (motionOK) {
       btn.addEventListener('pointermove', (e) => {
+      if (isTouchEv(e)) return;
         const r = btn.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
@@ -2366,6 +2371,7 @@
 
     // Hover berarah (khusus Get in Touch) + reset magnetik
     btn.addEventListener('pointerenter', (e) => {
+      if (isTouchEv(e)) return;
       if (!btn.classList.contains('btn-ghost')) return;
       btn.classList.add('no-anim');
       setFillSide(btn, btnSide(btn, e));
@@ -2374,11 +2380,12 @@
       btn.classList.add('is-hover');
     });
     btn.addEventListener('pointerleave', (e) => {
+      if (isTouchEv(e)) return;
       btn.style.setProperty('--mx', '0px');
       btn.style.setProperty('--my', '0px');
       if (!btn.classList.contains('btn-ghost')) return;
       setFillSide(btn, btnSide(btn, e));
-      setTimeout(() => btn.classList.remove('is-hover'), e.pointerType === 'mouse' ? 0 : 450);
+      btn.classList.remove('is-hover');
     });
 
     // Ripple
@@ -2424,6 +2431,7 @@
   const aboutCard = document.querySelector('.about-card');
   if (aboutCard) {
     aboutCard.addEventListener('pointermove', (e) => {
+      if (isTouchEv(e)) return;
       const r = aboutCard.getBoundingClientRect();
       aboutCard.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       aboutCard.style.setProperty('--my', (e.clientY - r.top) + 'px');
@@ -2477,6 +2485,7 @@
     pill.style.setProperty('--d', ((i % 3) * 0.08 + Math.floor(i / 3) * 0.1) + 's');
 
     pill.addEventListener('pointermove', (e) => {
+      if (isTouchEv(e)) return;
       const r = pill.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
@@ -2487,7 +2496,8 @@
         pill.style.setProperty('--rx', ((0.5 - y) * 14) + 'deg');
       }
     });
-    pill.addEventListener('pointerleave', () => {
+    pill.addEventListener('pointerleave', (e) => {
+      if (isTouchEv(e)) return;
       pill.style.setProperty('--rx', '0deg');
       pill.style.setProperty('--ry', '0deg');
     });
@@ -2585,6 +2595,7 @@
   let pjDragging = false;
   pjCards.forEach(card => {
     card.addEventListener('pointermove', (e) => {
+      if (isTouchEv(e)) return;
       if (pjDragging) return;
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
@@ -2596,7 +2607,8 @@
         card.style.setProperty('--rx', ((0.5 - y) * 12) + 'deg');
       }
     });
-    card.addEventListener('pointerleave', () => {
+    card.addEventListener('pointerleave', (e) => {
+      if (isTouchEv(e)) return;
       card.style.setProperty('--rx', '0deg');
       card.style.setProperty('--ry', '0deg');
     });
@@ -2830,6 +2842,7 @@
   const expPanel = document.querySelector('.timeline-panel');
   if (expPanel) {
     expPanel.addEventListener('pointermove', (e) => {
+      if (isTouchEv(e)) return;
       const r = expPanel.getBoundingClientRect();
       expPanel.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       expPanel.style.setProperty('--my', (e.clientY - r.top) + 'px');
@@ -2934,6 +2947,7 @@
   let ctDragging = false;
   ctCards.forEach(card => {
     card.addEventListener('pointermove', (e) => {
+      if (isTouchEv(e)) return;
       if (ctDragging) return;
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
@@ -2945,7 +2959,8 @@
         card.style.setProperty('--rx', ((0.5 - y) * 10) + 'deg');
       }
     });
-    card.addEventListener('pointerleave', () => {
+    card.addEventListener('pointerleave', (e) => {
+      if (isTouchEv(e)) return;
       card.style.setProperty('--rx', '0deg');
       card.style.setProperty('--ry', '0deg');
     });
@@ -3146,17 +3161,20 @@
 
   // Efek pada popup: gambar miring + spotlight mengikuti kursor / jari
   cmDialog.addEventListener('pointermove', (e) => {
+      if (isTouchEv(e)) return;
     const r = cmDialog.getBoundingClientRect();
     cmDialog.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     cmDialog.style.setProperty('--my', (e.clientY - r.top) + 'px');
   });
   cmMedia.addEventListener('pointermove', (e) => {
+      if (isTouchEv(e)) return;
     if (!ctMotion) return;
     const r = cmMedia.getBoundingClientRect();
     cmMedia.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 12) + 'deg');
     cmMedia.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 12) + 'deg');
   });
-  cmMedia.addEventListener('pointerleave', () => {
+  cmMedia.addEventListener('pointerleave', (e) => {
+      if (isTouchEv(e)) return;
     cmMedia.style.setProperty('--rx', '0deg');
     cmMedia.style.setProperty('--ry', '0deg');
   });
@@ -3176,11 +3194,13 @@
     // Efek magnetik
     if (cxMotion) {
       item.addEventListener('pointermove', (e) => {
+      if (isTouchEv(e)) return;
         const r = item.getBoundingClientRect();
         item.style.setProperty('--mx', (((e.clientX - r.left) / r.width - 0.5) * 10) + 'px');
         item.style.setProperty('--my', (((e.clientY - r.top) / r.height - 0.5) * 8) + 'px');
       });
-      item.addEventListener('pointerleave', () => {
+      item.addEventListener('pointerleave', (e) => {
+      if (isTouchEv(e)) return;
         item.style.setProperty('--mx', '0px');
         item.style.setProperty('--my', '0px');
       });
@@ -3198,6 +3218,64 @@
     }, { threshold: 0.3 }).observe(cxRow);
   }
   
+
+  // ---------- Mode sentuhan: setiap ketukan menjalankan animasi hover ----------
+  (() => {
+    const noHover = window.matchMedia('(hover:none)').matches;
+
+    // Ubah/duplikat semua aturan :hover menjadi .tap
+    const convert = (list, container) => {
+      for (let i = list.length - 1; i >= 0; i--) {
+        const r = list[i];
+        if (r.type === 1 && r.selectorText && r.selectorText.includes(':hover')) {
+          const sel = r.selectorText.replace(/:hover/g, '.tap');
+          if (noHover) { try { r.selectorText = sel; } catch (_) {} }
+          else { try { container.insertRule(sel + '{' + r.style.cssText + '}', i + 1); } catch (_) {} }
+        } else if (r.cssRules && r.type !== 1) {
+          convert(r.cssRules, r);
+        }
+      }
+    };
+    [...document.styleSheets].forEach(sheet => {
+      let rules; try { rules = sheet.cssRules; } catch (_) { return; }
+      convert(rules, sheet);
+    });
+
+    const send = (el, type, x, y) => {
+      try { el.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerType: 'tap', bubbles: false })); } catch (_) {}
+    };
+    let active = [], clearTimer = null, addTimer = null, down = null;
+
+    const clearTap = (x, y) => {
+      active.forEach(el => { el.classList.remove('tap'); send(el, 'pointerleave', x, y); });
+      active = [];
+    };
+    const trigger = (target, x, y) => {
+      clearTimeout(clearTimer); clearTimeout(addTimer);
+      const hadActive = active.length > 0;
+      clearTap(x, y);
+      const path = [];
+      for (let el = target; el && el !== document.documentElement; el = el.parentElement) path.push(el);
+      const apply = () => {
+        path.forEach(el => { el.classList.add('tap'); send(el, 'pointerenter', x, y); send(el, 'pointermove', x, y); });
+        active = path;
+        clearTimer = setTimeout(() => clearTap(x, y), 2200);
+      };
+      void document.body.offsetWidth;
+      if (hadActive) addTimer = setTimeout(apply, 150); else apply();
+    };
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return;
+      down = { x: e.clientX, y: e.clientY };
+    }, { passive: true });
+    document.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'mouse' || !down) return;
+      if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) return; // geser = scroll, bukan ketukan
+      trigger(e.target, e.clientX, e.clientY);
+    }, { passive: true });
+  })();
+
 </script>
 <script data-goatcounter="https://alfredo.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
